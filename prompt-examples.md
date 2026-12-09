@@ -1,6 +1,22 @@
 # Generic Skill Prompts
 
-Reusable prompts for FHIR IG comparison, Inferno test-kit planning and updates, and agent-usage reporting. Replace every `[]` placeholder before use.
+Reusable prompts for US Core test generation, FHIR IG comparison, Inferno test-kit planning and updates, and agent-usage reporting. Replace every `[]` placeholder before use.
+
+## Step 0 (optional) US Core test generation
+
+### Generate a standalone candidate
+
+> Use `$inferno-us-core-test-generator` to generate server tests for US Core [exact target version, including any ballot suffix]. Use the FHIR package `.tgz` at [local file path or package URL] and the US Core Test Kit at [source checkout path and revision, if known]. Put the candidate in [fresh output directory]. Report the generated suite paths and whether the target suite loads.
+
+To generate client tests as well, add “Generate the client suite too.”
+
+### Generate before the IG-change workflow
+
+> Run optional Step 0 using `$inferno-us-core-test-generator`. Generate US Core [target version] server tests from [FHIR package `.tgz` path or URL], using [source kit checkout path] and writing the candidate to [fresh output directory]. Then compare [old IG input] with [new IG input] and inventory the original kit's [baseline version and suite IDs]. Use the generated candidate for approved changes during the updater step.
+
+### Skip generation
+
+> Skip Step 0 and start with `$fhir-ig-change-ledger`. Compare [old IG input] with [new IG input]. When you reach inventory, use the existing kit at [baseline repository path] and its [baseline version and suite IDs].
 
 ## Skill 1: fhir-ig-change-ledger
 Use the fhir-ig-change-ledger skill.
@@ -103,7 +119,7 @@ I have a new version of the input enriched change ledger which is saved at:
 [file path] and the JSONL version can be found at: [file path]. Some corrections to existing entries were made and some entries were removed. Please make applicable changes to the decision ledger based on this updated change ledger document. If you are not certain of the correct action to take, do not take action for those items and list those uncertainties in this chat after completing this revision exercise. Do not overwrite the existing ledger, please generate a new version with an updated date stamp.
 
 ## Skill 5: inferno-test-kit-updater
-You are tasked with identifying the changes in the [IG name and version] baseline test kit that need to be made for a [new version number] test kit. You will not have a [new version number] test kit or any artifacts to use beyond the IG files which have been reviewed using a skill in another conversation. The goal of your exercise is to make the updates necessary to the [baseline version number] test kit that represent the changes found in the new IG version, which are included in the decision ledger. Your target output should be a full [new version number] test kit that aligns with the [new version number] IG.
+Use the approved decision ledger to update the [IG name and baseline version] test kit for [target IG version]. If I ran Step 0, use the generated candidate as the implementation starting point. If I skipped Step 0, use the existing kit I provide. The target output is a test kit aligned with [target IG version].
 [decision ledger file path]
 
 Please apply relevant updates based on this decision ledger to this test kit repository:

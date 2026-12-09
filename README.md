@@ -33,11 +33,15 @@ Restart Codex, then invoke a skill by name, such as `$fhir-ig-change-ledger`.
 
 For IG-driven Inferno test-kit updates, the recommended skill workflow is:
 
+**Step 0 (optional)** Run `$inferno-us-core-test-generator` before Step 1 to generate a candidate from one exact US Core FHIR package. Supply the target version, package path or URL, source kit checkout or revision, and candidate destination. Server generation is the default. Request client generation if needed. To skip, start at Step 1 with the existing kit.
+
 1. `fhir-ig-change-ledger` — compare IG versions and create a raw change ledger.
-2. `inferno-test-kit-inventory` — create a baseline inventory of the target test kit.
+2. `inferno-test-kit-inventory` — inventory the original kit and its baseline suite or suites.
 3. `inferno-change-evidence-matcher` — match ledger changes to inventory and source evidence.
 4. `inferno-test-impact-assessor` — turn matched changes into an implementation decision ledger.
 5. `inferno-test-kit-updater` — apply approved decisions and validate the test-kit changes.
+
+If you generate a Step 0 candidate, use it as the target for Step 5 after review. The original kit supplies the baseline inventory and evidence. See the [Step 0 prompt examples](prompt-examples.md#step-0-optional-us-core-test-generation) for standalone generation and for starting the full workflow with or without generation.
 
 For agent-use evaluation, run `agent-usage-metrics-skill` to generate reports, then open the Agent Evaluation Dashboard to visualize them. The agent-usage token and cost enrichment may require separately approving a `ccusage` download.
 
